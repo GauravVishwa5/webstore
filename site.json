@@ -1,0 +1,322 @@
+{
+  "products": [
+    {
+      "slug": "e-state",
+      "name": "E State",
+      "category": "Real Estate Management",
+      "categories": [
+        "Android Apps",
+        "Business Management",
+        "CRM & ERP"
+      ],
+      "description": "A property discovery and management app for buyers, real estate agents and administrators.",
+      "features": [
+        "Property listings",
+        "Advanced search and filters",
+        "Favourites and shortlists",
+        "Site visit booking requests",
+        "Buyer enquiry management",
+        "Agent workspace",
+        "Task management",
+        "Admin dashboard",
+        "User and role management",
+        "Light and dark modes",
+        "Adaptive phone and tablet layouts"
+      ],
+      "platforms": "Android 10+ phones and tablets",
+      "stack": "Kotlin, Android Views, Retrofit, Node.js and PostgreSQL",
+      "status": "Android build",
+      "price": "Contact for pricing",
+      "problem": "Buyers need to compare properties and request visits. Agents need to track those enquiries alongside their daily tasks. E State brings both sides of that conversation into one app.",
+      "modules": "Property search, saved properties, visit requests, agent tasks and administration",
+      "roles": "Customers, agents and administrators",
+      "deployment": "Android app with a separate API and PostgreSQL database. Ask about hosting and distribution.",
+      "customisation": "Discuss your property categories, location filters and team responsibilities with the developer.",
+      "support": "Discuss Android updates, API maintenance and technical support when requesting a quote.",
+      "images": [
+        "/e-state.svg",
+        "/e-state-detail.svg"
+      ],
+      "faq": [
+        [
+          "How do I arrange a walkthrough?",
+          "Request a demo and include the role you want to explore, such as buyer or agent."
+        ],
+        [
+          "Can I install it on an iPhone?",
+          "The current build is for Android phones and tablets."
+        ],
+        [
+          "How is licensing priced?",
+          "Share the size of your team and your hosting requirements for a licensing and deployment quote."
+        ]
+      ],
+      "previewLabel": "Interface illustration with sample data",
+      "previewUrl": "/e-state-preview.html"
+    },
+    {
+      "slug": "flowdesk",
+      "name": "FlowDesk",
+      "category": "Business Management",
+      "categories": [
+        "Web Applications",
+        "Business Management",
+        "Custom Solutions"
+      ],
+      "description": "A workspace concept for assigning tasks and following work from intake to completion.",
+      "features": [
+        "Task boards",
+        "Owner assignments",
+        "Due dates",
+        "Status tracking"
+      ],
+      "platforms": "Web concept",
+      "stack": "Selected during project planning",
+      "status": "Concept",
+      "price": "Contact for pricing",
+      "problem": "When handovers happen across chats, it is easy to miss a deadline. A shared board would show who owns each next step.",
+      "modules": "Team board, task details and activity log",
+      "roles": "Team members and managers",
+      "deployment": "Proposed browser-based workspace on agreed hosting.",
+      "customisation": "Define your stages, task fields and handover rules.",
+      "support": "Maintenance scope and update schedules are agreed before development.",
+      "images": [
+        "/flowdesk.svg",
+        "/flowdesk-detail.svg"
+      ],
+      "faq": [
+        [
+          "Can we use our own workflow?",
+          "Include the stages and approval steps in your request."
+        ],
+        [
+          "Is there a hosted version?",
+          "This is a design concept. Hosting would be scoped with the build."
+        ]
+      ],
+      "previewLabel": "Concept illustration with sample data"
+    },
+    {
+      "slug": "shopstudio",
+      "name": "ShopStudio",
+      "category": "Websites",
+      "categories": [
+        "Websites",
+        "Custom Solutions"
+      ],
+      "description": "A responsive catalogue concept for presenting product collections and specifications.",
+      "features": [
+        "Collection pages",
+        "Product search",
+        "Item galleries",
+        "Specification sheets"
+      ],
+      "platforms": "Desktop and mobile web concept",
+      "stack": "Selected during project planning",
+      "status": "Concept",
+      "price": "Contact for pricing",
+      "problem": "A product range can be difficult to browse in a PDF. A searchable website would help visitors compare materials and view individual pieces.",
+      "modules": "Collection index, search and item pages",
+      "roles": "Visitors and catalogue editors",
+      "deployment": "Proposed website on your domain with hosting selected during planning.",
+      "customisation": "Choose filters, product attributes and a visual style suited to your range.",
+      "support": "Maintenance scope and update schedules are agreed before development.",
+      "images": [
+        "/shopstudio.svg",
+        "/shopstudio-detail.svg"
+      ],
+      "faq": [
+        [
+          "Can I use my existing photography?",
+          "Yes. Include examples and image sizes in your project brief."
+        ],
+        [
+          "What affects the price?",
+          "Catalogue size, editing tools and data import requirements shape the quote."
+        ]
+      ],
+      "previewLabel": "Concept illustration with sample data"
+    },
+    {
+      "slug": "bookly",
+      "name": "Bookly",
+      "category": "Android Apps",
+      "categories": [
+        "Android Apps",
+        "Business Management"
+      ],
+      "description": "An Android scheduling concept for finding open times and organising appointments.",
+      "features": [
+        "Calendar view",
+        "Time slot selection",
+        "Appointment details",
+        "Daily agenda"
+      ],
+      "platforms": "Android concept",
+      "stack": "Selected during project planning",
+      "status": "Concept",
+      "price": "Contact for pricing",
+      "problem": "Back-and-forth scheduling takes time. A shared view of open slots could help customers and staff agree on a visit.",
+      "modules": "Availability calendar, appointment form and staff agenda",
+      "roles": "Customers and scheduling staff",
+      "deployment": "Proposed Android app and scheduling API.",
+      "customisation": "Specify service duration, opening hours and booking rules.",
+      "support": "Maintenance scope and update schedules are agreed before development.",
+      "images": [
+        "/bookly.svg",
+        "/bookly-detail.svg"
+      ],
+      "faq": [
+        [
+          "Can I try the app?",
+          "The gallery shows a concept. A working app would need to be developed."
+        ],
+        [
+          "What should I send for an estimate?",
+          "Describe your services, staff calendars and appointment rules."
+        ]
+      ],
+      "previewLabel": "Concept illustration with sample data"
+    },
+    {
+      "slug": "portfolio-pro",
+      "name": "Portfolio Pro",
+      "category": "Websites",
+      "categories": [
+        "Websites",
+        "Custom Solutions"
+      ],
+      "description": "A portfolio website concept for independent professionals to present selected work.",
+      "features": [
+        "Project gallery",
+        "Case studies",
+        "Profile page",
+        "Enquiry links"
+      ],
+      "platforms": "Desktop and mobile web concept",
+      "stack": "Selected during project planning",
+      "status": "Concept",
+      "price": "Contact for pricing",
+      "problem": "A collection of disconnected links gives little context. A portfolio could put each project alongside its brief, process and outcome.",
+      "modules": "Selected work, case study pages and profile",
+      "roles": "Visitors and portfolio owner",
+      "deployment": "Proposed static website or editable site on your own domain.",
+      "customisation": "Choose the typography, colour palette and structure of each case study.",
+      "support": "Maintenance scope and update schedules are agreed before development.",
+      "images": [
+        "/portfolio-pro.svg",
+        "/portfolio-pro-detail.svg"
+      ],
+      "faq": [
+        [
+          "Can I add more work later?",
+          "A content editor can be included in the project scope."
+        ],
+        [
+          "What do I need to prepare?",
+          "Gather a short profile, project images and a few notes on each piece."
+        ]
+      ],
+      "previewLabel": "Concept illustration with sample data"
+    },
+    {
+      "slug": "invoice-hub",
+      "name": "Invoice Hub",
+      "category": "Finance & Accounting",
+      "categories": [
+        "Web Applications",
+        "Business Management",
+        "Finance & Accounting"
+      ],
+      "description": "A reporting dashboard concept for tracking invoices and outstanding balances.",
+      "features": [
+        "Invoice register",
+        "Payment statuses",
+        "Outstanding balances",
+        "Monthly reports"
+      ],
+      "platforms": "Web concept",
+      "stack": "Selected during project planning",
+      "status": "Concept",
+      "price": "Contact for pricing",
+      "problem": "It can be hard to see overdue invoices across separate spreadsheets. One register would bring due dates and payment status together.",
+      "modules": "Invoice list, invoice details and reporting",
+      "roles": "Business owners and finance staff",
+      "deployment": "Proposed private web application with an agreed database and hosting provider.",
+      "customisation": "Specify reporting periods, currencies and invoice fields.",
+      "support": "Maintenance scope and update schedules are agreed before development.",
+      "images": [
+        "/invoice-hub.svg",
+        "/invoice-hub-detail.svg"
+      ],
+      "faq": [
+        [
+          "Does it connect to my accounting system?",
+          "Integration would depend on the system and its available data export or API."
+        ],
+        [
+          "Does the preview contain real invoices?",
+          "All amounts and entries in this concept are illustrative."
+        ]
+      ],
+      "previewLabel": "Concept illustration with sample data"
+    }
+  ],
+  "categories": [
+    "All Products",
+    "Android Apps",
+    "Web Applications",
+    "Websites",
+    "Desktop Software",
+    "Business Management",
+    "AI & Automation",
+    "CRM & ERP",
+    "Finance & Accounting",
+    "Custom Solutions"
+  ],
+  "services": [
+    [
+      "Custom Software Development",
+      "Turn your team’s daily processes into a business application with the fields, roles and approvals you need."
+    ],
+    [
+      "Android App Development",
+      "Build Android apps that adapt to phones and tablets, from compact forms to wider dashboards."
+    ],
+    [
+      "Website Development",
+      "Present your business with a responsive website, landing page or interactive web platform."
+    ],
+    [
+      "AI & Business Automation",
+      "Reduce repetitive work by routing requests, extracting information and flagging exceptions for review."
+    ],
+    [
+      "CRM & ERP Development",
+      "Bring customer records, projects, stock and operational workflows into a system tailored to your team."
+    ],
+    [
+      "API & System Integration",
+      "Connect existing applications, databases and third-party services to reduce duplicate data entry."
+    ],
+    [
+      "UI/UX Redesign",
+      "Simplify navigation, improve forms and make existing screens easier to use across devices."
+    ],
+    [
+      "Software Maintenance",
+      "Keep applications running with bug fixes, compatibility updates and ongoing technical support."
+    ]
+  ],
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": ""
+  },
+  "copy": {
+    "headline": "Software built to solve real business problems.",
+    "intro": "Explore applications, websites and automation tools, or work directly with me on software for your business.",
+    "about": "I’m the developer behind E State. I build Android apps, web platforms and the APIs that connect them. I start with the way your team works, looking for repetitive tasks to automate and decisions that need a human touch. We can tailor the software to your processes and agree on updates and technical support before launch.",
+    "projectIntro": "Tell me how your business works and what you’d like to improve. Together we can plan a custom application, website or automation solution."
+  }
+}

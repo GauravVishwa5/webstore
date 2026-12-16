@@ -1,0 +1,34 @@
+WebStore on Vercel
+
+Use this folder as the project root. No local database, credentials or existing
+admin settings are included in the deployment archive. The original catalogue
+comes from site.json. The first admin save overrides it in the hosted database.
+
+1. Create a dedicated empty Turso database and a read/write database token.
+   https://docs.turso.tech/quickstart
+2. Import this folder through a private Git repository in Vercel, or run
+   npx vercel link from this folder and configure environment variables in
+   the Vercel dashboard. Choose Other, Node.js 24.x, no build command and
+   leave the output directory unset. No npm dependencies are required.
+3. Before deploying, set these server-only environment variables in Vercel.
+   TURSO_DATABASE_URL  libsql://your-database-host
+   TURSO_AUTH_TOKEN    the database token
+   ADMIN_PASSWORD      unique random secret of at least 16 characters
+   SERVER_ORIGIN       optional canonical HTTPS URL, no path
+   Use separate databases and secrets for Preview and Production. Never put
+   secrets in source files or public/. Redeploy after changing variables.
+4. Run npx vercel for a preview or use the Git integration. The first request
+   creates tables automatically. Without database settings the catalogue is
+   readable but submissions and admin return 503. Without a strong admin
+   password the admin panel stays disabled.
+5. Check /, /products/e-state, /sitemap.xml and /e-state-preview.html.
+   Submit a test enquiry and verify it in /admin after refreshing. Check that
+   an admin change persists. Configure actual contact links in Website content
+   under contact. Enquiries go to the inbox and do not send email.
+6. When satisfied, deploy the production branch or run npx vercel --prod.
+   Confirm production has its own variables. Check service plan limits and
+   commercial usage terms before publishing. Back up the hosted database.
+
+Local use requires Node 24. Run npm start and npm test. Leave Turso settings
+unset to use private local SQLite. Tests simulate the hosted database locally.
+See ADMIN.txt for local administration. The hosted entry point is api/index.mjs.

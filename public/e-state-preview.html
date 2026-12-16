@@ -1,0 +1,46 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E State · Interactive sample</title>
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:5vw 18px;font:16px/1.5 system-ui;background:#f7f8fb;color:#182337}
+b{color:#4052cc}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin:14px 0}
+section,header{display:flex;gap:12px;flex-wrap:wrap}article{flex:1;min-width:min(100%,255px);max-width:400px;padding:14px;border:1px solid #dae2ef;background:white;border-radius:16px}
+input,button,select{font:inherit;border:1px solid #c9d3e2;background:white;color:inherit;padding:12px;border-radius:9px;max-width:100%}
+input{flex:1;min-width:min(210px,100%)}button{cursor:pointer;font-weight:600}button[aria-pressed=true]{background:#4255d6;color:white}
+svg{border-radius:10px;width:100%;display:block}article:nth-child(2) svg{filter:hue-rotate(25deg)}article:nth-child(3) svg{filter:sepia(.35)}
+article button{width:100%}h2{font-size:20px;margin:14px 0 4px}article p{margin-top:0}
+</style>
+<b>E State · Interactive preview</b><h1>Find a home in Pune</h1><p>Try searching and saving sample listings. This illustration is separate from the Android app. Your shortlist resets on refresh.</p>
+<header><input aria-label="Search by property or area" placeholder="Property name or area"><select aria-label="Bedrooms"><option>All bedrooms</option><option>2 BHK</option><option>3 BHK</option></select><button aria-pressed="false">Shortlist</button></header>
+<p role="status"></p><section></section>
+<template><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="0" y="0" width="300" height="170" rx="0" fill="#b5d6f2"/><circle cx="235" cy="34" r="22" fill="#fff9d8"/><path d="M0 116L65 70l70 39 96-43 69 43v61H0z" fill="#8eacaa"/><rect x="0" y="130" width="300" height="40" rx="0" fill="#7fa384"/><rect x="57" y="35" width="119" height="118" rx="0" fill="#fff9ef"/><rect x="176" y="35" width="62" height="118" rx="0" fill="#cbb699"/><rect x="67" y="42" width="99" height="19" rx="0" fill="#36536b"/><rect x="86" y="42" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="141" y="42" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="177" y="42" width="51" height="19" rx="0" fill="#705f51"/><rect x="51" y="59" width="126" height="6" rx="0" fill="#fff"/><rect x="177" y="59" width="65" height="6" rx="0" fill="#b6a084"/><rect x="67" y="70" width="99" height="19" rx="0" fill="#36536b"/><rect x="86" y="70" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="141" y="70" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="177" y="70" width="51" height="19" rx="0" fill="#705f51"/><rect x="51" y="87" width="126" height="6" rx="0" fill="#fff"/><rect x="177" y="87" width="65" height="6" rx="0" fill="#b6a084"/><rect x="67" y="98" width="99" height="19" rx="0" fill="#36536b"/><rect x="86" y="98" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="141" y="98" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="177" y="98" width="51" height="19" rx="0" fill="#705f51"/><rect x="51" y="115" width="126" height="6" rx="0" fill="#fff"/><rect x="177" y="115" width="65" height="6" rx="0" fill="#b6a084"/><rect x="67" y="126" width="99" height="19" rx="0" fill="#36536b"/><rect x="86" y="126" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="141" y="126" width="3" height="19" rx="0" fill="#c3e4f7"/><rect x="177" y="126" width="51" height="19" rx="0" fill="#705f51"/><rect x="51" y="143" width="126" height="6" rx="0" fill="#fff"/><rect x="177" y="143" width="65" height="6" rx="0" fill="#b6a084"/><rect x="113" y="24" width="30" height="130" rx="0" fill="#9f6c47"/><rect x="116" y="24" width="2" height="130" rx="0" fill="#d6ae84"/><rect x="122" y="24" width="2" height="130" rx="0" fill="#d6ae84"/><rect x="128" y="24" width="2" height="130" rx="0" fill="#d6ae84"/><rect x="134" y="24" width="2" height="130" rx="0" fill="#d6ae84"/><rect x="140" y="24" width="2" height="130" rx="0" fill="#d6ae84"/><rect x="15" y="128" width="5" height="30" rx="1" fill="#765b44"/><circle cx="15" cy="120" r="18" fill="#427764"/><circle cx="21" cy="107" r="13" fill="#568e74"/><rect x="36" y="128" width="5" height="30" rx="1" fill="#765b44"/><circle cx="36" cy="120" r="18" fill="#427764"/><circle cx="42" cy="107" r="13" fill="#568e74"/><rect x="250" y="128" width="5" height="30" rx="1" fill="#765b44"/><circle cx="250" cy="120" r="18" fill="#427764"/><circle cx="256" cy="107" r="13" fill="#568e74"/><rect x="278" y="128" width="5" height="30" rx="1" fill="#765b44"/><circle cx="278" cy="120" r="18" fill="#427764"/><circle cx="284" cy="107" r="13" fill="#568e74"/><path d="M0 164l231-12 69 6v12H0z" fill="#dcd9ce"/></svg></template>
+<script>
+const homes=[['Garden Heights','Baner',2],['Park View','Aundh',3],['Lake Residency','Kothrud',2]]
+const $=s=>document.querySelector(s)
+const saved=new Set()
+let onlySaved=false
+function draw(){
+ const area=$('input').value.trim().toLowerCase()
+ const beds=$('select').selectedIndex
+ const matches=homes.filter(([name,location,n])=>(!onlySaved||saved.has(name))&&(!beds||n===beds+1)&&(name+' '+location).toLowerCase().includes(area))
+ $('section').replaceChildren()
+ $('header button').textContent='Shortlist ('+saved.size+')'
+ $('header button').setAttribute('aria-pressed',onlySaved)
+ $('[role=status]').textContent=matches.length?matches.length+' '+(matches.length===1?'home':'homes'):'No matches. Change the filters or turn off Shortlist.'
+ for(const [name,location,n] of matches){
+  const card=document.createElement('article')
+  card.innerHTML=$('template').innerHTML+'<h2>'+name+'</h2><p>'+location+' · '+n+' BHK</p><button></button>'
+  const button=card.querySelector('button')
+  button.textContent=saved.has(name)?'Remove from shortlist':'Save to shortlist'
+  button.setAttribute('aria-pressed',saved.has(name))
+  button.onclick=()=>{
+   if(saved.has(name))saved.delete(name);else saved.add(name)
+   draw()
+   const next=Array.from(document.querySelectorAll('article')).find(el=>el.querySelector('h2').textContent===name)
+   ;(next?.querySelector('button')||$('header button')).focus()
+  }
+  $('section').append(card)
+ }
+}
+$('input').oninput=$('select').onchange=draw
+$('header button').onclick=()=>{onlySaved=!onlySaved;draw()}
+draw()
+</script></html>

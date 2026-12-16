@@ -1,0 +1,92 @@
+﻿const e = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const url = s => /^(https:\/\/|\/(?!\/))[^\\\s]+$/.test(s) ? e(s) : ''
+const list = xs => xs.map(x=>`<li>${e(x)}</li>`).join('')
+const contact = (name='',label='Contact Developer',type='') =>
+  `<button class="primary" data-product="${e(name)}" data-type="${e(type)}">${label}</button>`
+const detailLink = p => '/products/'+encodeURIComponent(p.slug)
+const card = p => `<article class="card" data-categories="${e(JSON.stringify(p.categories))}" data-name="${e(p.name)}">
+<a href="${detailLink(p)}"><img loading="lazy" width="800" height="480" src="${url(p.images[0])}" alt="${e(p.name)} — ${e(p.previewLabel)}"></a>
+<div class="content"><div class="tag">${e(p.category)}</div><h3>${e(p.name)}</h3>
+<p>${e(p.description)}</p><ul>${list(p.features.slice(0,3))}</ul>
+<div class="spec">${e(p.platforms)}${p.stack?' · '+e(p.stack):''}</div>
+<div class="terms"><b>${e(p.price)}</b><small>${e(p.status)}</small></div>
+<div class="actions"><a class="button" href="${detailLink(p)}">View Details</a>${contact(p.name)}</div></div></article>`
+
+function home({products,categories,services,copy}){
+return `<section class="hero"><div><div class="eyebrow">APPLICATIONS &amp; DEVELOPMENT</div>
+<h1>${e(copy.headline)}</h1><p>${e(copy.intro)}</p>
+<div class="actions"><a class="button primary" href="#products">Explore Products →</a>${contact()}</div></div>
+<div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>E State &nbsp; / &nbsp; Sample data</span></div>
+<b>Agent workspace</b><div class="mockgrid">${['Listings','Enquiries','Site visits'].map((t,i)=>`<div class="metric">${t}<b>${[24,38,12][i]}</b></div>`).join('')}</div>
+<div class="bars" aria-hidden="true">${[30,48,40,72,61,95,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div></section>
+<section id="products"><div class="sectionhead"><div><h2>Explore products</h2><div class="muted">Applications, websites and software concepts</div></div>
+<input type="search" id="search" aria-label="Search products" placeholder="Search apps, websites, software…"></div>
+<div id="filters" class="filters">${categories.map((c,i)=>`<button aria-pressed="${!i}" class="${i?'':'active'}">${e(c)}</button>`).join('')}</div>
+<div class="toolbar"><span id="count" role="status">${products.length} products</span>
+<select id="sort" aria-label="Sort products"><option>Featured</option><option>Name A–Z</option><option>Name Z–A</option></select></div>
+<div id="grid" class="grid">${products.map(card).join('')}</div>
+<div id="empty" hidden><p>No products match these filters.</p><button id="reset">Clear filters</button> <button data-project>Discuss Your Project</button></div></section>
+<section id="services"><h2>Developer services</h2><div class="grid">${services.map(([title,body])=>`<article class="service"><h3>${e(title)}</h3><p>${e(body)}</p><button data-service="${e(title)}">Contact Developer →</button></article>`).join('')}</div></section>
+<section class="banner"><h2>Have a software idea? Let’s build it.</h2><p>${e(copy.projectIntro)}</p><button class="primary" data-project>Discuss Your Project</button></section>
+<section><h2>How it works</h2><ol class="grid">${[['Explore Products','Find software that fits your workflow.'],['Request a Demo','See the features in a personal walkthrough.'],['Discuss Requirements','Agree on pricing, deployment and customisation.'],['Get Started','Confirm the scope and begin implementation.']].map(([t,b],i)=>`<li><strong>0${i+1}</strong><h3>${t}</h3>${b}</li>`).join('')}</ol></section>
+<section id="about"><h2>About the developer</h2><p>${e(copy.about)}</p></section>`
+}
+
+function details(p){
+ const facts = {Modules:p.modules,'User roles':p.roles,'Supported devices':p.platforms,'Technology stack':p.stack,Deployment:p.deployment,Customisation:p.customisation,'Pricing & licensing':p.price,'Support & maintenance':p.support}
+ return `<a href="/#products">← All Products</a><section class="detail">
+<div><div class="tag">${e(p.category)} · ${e(p.status)}</div><h1>${e(p.name)}</h1><p>${e(p.description)}</p>
+<div class="actions">${contact(p.name,'Request a Demo','Request a demo')}${contact(p.name)}</div>
+<p class="muted">Request a personal walkthrough and suggest a time in your message.</p></div>
+<figure><img id="preview" src="${url(p.images[0])}" alt="${e(p.name)} preview 1" width="800" height="480">
+<figcaption>${e(p.previewLabel)}</figcaption><div class="actions">${p.images.map((src,i)=>`<button aria-pressed="${!i}" data-image="${url(src)}">View ${i+1}</button>`).join('')}</div></figure></section>
+<div class="actions">${[[p.liveUrl,'View Live Demo · sample data'],[p.previewUrl,'Interactive HTML preview · sample data'],[p.videoUrl,'Recorded walkthrough'],[p.apkEnabled && p.apkUrl,'Download demo APK']].map(([src,label])=>url(src)?`<a class="button" target="_blank" rel="noopener noreferrer" href="${url(src)}">${label} ↗</a>`:'').join('')}</div>
+<section class="detail facts"><div><h2>What it solves</h2><p>${e(p.problem)}</p><h2>Key features</h2><ul>${list(p.features)}</ul></div>
+<dl>${Object.entries(facts).filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${e(v)}</dd>`).join('')}</dl></section>
+<section><h2>Frequently asked questions</h2>${p.faq.map(([q,a])=>`<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`
+}
+const options = values => values.map(v=>`<option>${e(v)}</option>`).join('')
+function form(products){
+return `<dialog aria-labelledby="formTitle"><button class="close" aria-label="Close">×</button><h2 id="formTitle">Contact Developer</h2>
+<form>
+<label>Full name<input name="name" required minlength="2" maxlength="120" autocomplete="name"></label>
+<label>Company name (optional)<input name="company" maxlength="120" autocomplete="organization"></label>
+<label>Email address<input name="email" required type="email" maxlength="200" autocomplete="email"></label>
+<label id="phoneLabel"><span>Phone number (optional)</span><input name="phone" type="tel" pattern="[+0-9 \\(\\)\\-]{7,25}" autocomplete="tel"></label>
+<label class="standard">Product of interest<select name="product"><option value="">General enquiry</option>${options(products.map(p=>p.name))}</select></label>
+<label class="standard">Enquiry type<select name="type">${options(['Pricing enquiry','Product purchase','Request a demo','Product customisation','Custom software development','Technical support','Business partnership','Other'])}</select></label>
+<label class="project">Project type<input name="projectType" required maxlength="120" placeholder="Website, app, automation…"></label>
+<label class="project">Required platforms<input name="platforms" required maxlength="120"></label>
+<label>Estimated budget (optional)<input name="budget" maxlength="80"></label>
+<label class="project">Expected timeline<input name="timeline" required maxlength="100"></label>
+<label>Preferred contact method<select name="preferred">${options(['Email','Phone','WhatsApp'])}</select></label>
+<label class="wide"><span id="messageLabel">Project requirements or message</span><textarea name="message" required minlength="5" maxlength="5000" rows="3"></textarea></label>
+<label class="wide project">Additional information (optional)<textarea name="additional" maxlength="2000"></textarea></label>
+<input type="hidden" name="website"><div class="wide" role="alert"></div>
+<button class="wide primary">Send Enquiry</button></form><div id="direct"></div><p role="status" id="result"></p></dialog>`
+}
+export function render(site,slug,origin){
+ const p=slug && site.products.find(x=>x.slug===slug)
+ const title=p?p.name+' — '+p.category+' | WebStore':'WebStore — Software products & developer services'
+ const desc=p?p.description:site.copy.intro
+ const canonical=origin+(p?detailLink(p):'/')
+ const image=(p||site.products[0])?.images[0]
+ const social=image && (image.startsWith('/')?origin+image:image)
+ const schema={'@context':'https://schema.org','@type':p?'SoftwareApplication':'WebSite',name:p?p.name:'WebStore',description:desc,url:canonical,image:social}
+ const c=site.contact
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${e(title)}</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${e(canonical)}">
+<meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${e(canonical)}">
+${social?`<meta property="og:image" content="${e(social)}">`:''}
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body data-selected="${e(p?.name)}"><header><nav><a class="logo" href="/">Web<span>Store</span></a>
+<div id="links">${['Home','Products','Services','About','Contact'].map(t=>`<a href="${t==='Home'?'/':t==='Contact'?'#contact':'/#'+t.toLowerCase()}">${t}</a>`).join('')}</div>
+<div class="spacer"></div>${contact(p?.name)}<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav></header>
+<main>${p?details(p):home(site)}<section id="contact"><h2>Contact the developer</h2><div class="actions">${contact(p?.name)}
+${c.email?`<a href="mailto:${e(c.email)}">${e(c.email)}</a>`:''}
+${c.phone?`<a href="tel:${e(c.phone)}">${e(c.phone)}</a>`:''}
+${c.whatsapp?`<a id="wa" href="https://wa.me/${e(c.whatsapp.replace(/\D/g,''))}">WhatsApp</a>`:''}</div></section></main>
+<footer>WebStore · Software &amp; developer services</footer>${form(site.products)}</body></html>`
+}
+

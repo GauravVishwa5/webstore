@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Developer admin</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:20px;font:16px/1.5 system-ui;color:#17233c;background:#f7f8fb}
+header,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+h1,h2{margin:0;letter-spacing:-.6px}button,select,input,textarea{font:inherit;padding:10px;border-radius:9px;border:1px solid #c6cede;background:white;color:inherit;min-width:0;max-width:100%}
+label{display:grid;gap:6px;font-weight:600;margin:12px 0}input,textarea,select{width:100%;font-weight:400}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#4d5ee8}button[aria-pressed=true],button[type=submit]{background:#4354d8;color:white}
+:focus-visible{outline:3px solid #8291f5;outline-offset:2px}
+#login,article,aside,#editor{background:white;border:1px solid #dae1ee;border-radius:14px;padding:20px;overflow-wrap:anywhere}
+#login{max-width:420px;margin:10vh auto}#inbox{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:16px}
+#list{max-height:60vh;overflow:auto}#list button{text-align:left;display:block;width:100%;margin-bottom:8px;white-space:pre-line}
+dt{font-weight:700}dd{margin:0 0 10px;white-space:pre-wrap}#json{font:14px/1.6 monospace;min-height:48vh}
+[hidden]{display:none!important}#notice{position:sticky;top:0;background:#17233c;color:white;border-radius:9px;padding:10px;z-index:1}#notice:empty{padding:0}
+@media(max-width:680px){body{padding:12px}#inbox{grid-template-columns:1fr}#list{max-height:30vh}article,aside,#editor{padding:14px}}
+</style>
+<header><h1>Developer admin</h1><a href="/">View website</a></header>
+<p id="notice" role="status"></p>
+<form id="login" method="post"><h2>Sign in</h2><label>Password<input type="password" required autocomplete="current-password" id="password"></label><button type="submit">Sign in</button></form>
+<main hidden>
+<nav><button id="showInbox" aria-pressed="true">Enquiries</button><button id="showEditor" aria-pressed="false">Website content</button><button id="logout">Sign out</button></nav><br>
+<section id="inbox"><aside><h2>Enquiries</h2><label>Filter by stage<select id="filter"></select></label><button id="reload">Refresh</button><p id="total"></p><div id="list"></div></aside>
+<article><h2 id="title">Select an enquiry</h2><dl id="fields"></dl>
+<form id="update" hidden><label>Stage<select id="stage"></select></label><label>Follow-up date<input type="date" id="date"></label><label>Internal notes<textarea id="notes" rows="5" maxlength="5000"></textarea></label><button type="submit">Save changes</button></form></article></section>
+<form id="editor" hidden><h2>Website content</h2><label>Section<select id="section"></select></label>
+<p>Edit the selected section as JSON. Save before switching sections. Changes appear on the website immediately.</p>
+<label>Content<textarea id="json" spellcheck="false" required></textarea></label>
+<button type="submit">Save and publish</button> <button type="button" id="discard">Discard edits</button></form>
+</main><script src="/admin.js"></script></html>

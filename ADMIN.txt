@@ -1,0 +1,57 @@
+﻿Webstore administration
+
+Use Node.js 24. No npm packages or paid services are needed.
+From the site directory, run node server.mjs and visit http://127.0.0.1:4173/
+Only one server can use that port. Stop it with Ctrl+C before restarting.
+Set PORT in the process environment to choose another port.
+
+Admin access is disabled unless ADMIN_PASSWORD contains at least 16 characters.
+Use a unique, high-entropy password stored in your password manager. On a local
+Windows machine you can start the site from PowerShell with a hidden prompt.
+
+  $secret = Read-Host "Admin password" -AsSecureString
+  $env:ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $secret).Password
+  try { node server.mjs } finally { Remove-Item Env:ADMIN_PASSWORD }
+
+Open http://127.0.0.1:4173/admin and sign in. Sessions expire in one hour or on
+server restart. Sign out when finished. Restart with a new secret to rotate it.
+
+Enquiries are saved to SQLite on this machine. No notification email is sent.
+Refresh the inbox for new submissions. Choose a request, update its workflow
+stage, notes and follow-up date, then Save changes. Dates do not send reminders.
+The inbox includes custom project requests. No customer account is required.
+
+Under Website content, select a section, edit its JSON and Save and publish.
+For a new product, duplicate an existing entry with a distinct name and unique
+lowercase hyphenated slug. Add new filter names to categories first. Remove a
+filter from products before removing its category. Keep All Products first.
+Edit services as pairs of title and description. Edit copy for the homepage.
+In contact use email, phone and whatsapp. Use complete international numbers
+with a country code. Empty strings hide links. All published content is public.
+
+Set images to a list of local paths such as /my-product.webp or trusted HTTPS
+URLs. Place compressed static assets in public. Never put sensitive files there.
+Optional product links are liveUrl, previewUrl, videoUrl and apkUrl. Set
+apkEnabled to true only for an explicitly authorised sample build. Use isolated
+demos with synthetic data. HTML files served under public are sandboxed. Host
+complex previews separately on a dedicated HTTPS origin. Verify links yourself
+before publishing. The server validates their format, not their availability.
+
+site.json supplies initial content. After publishing in admin, the SQLite
+content takes precedence. All customer data and content overrides are in
+data/private.sqlite by default. DATA_DIR can point to an absolute private
+directory outside the site. Restrict filesystem access to the service account,
+use encrypted storage and back up the database privately while stopped. Never
+commit data, credentials or backups. Set a retention policy for personal data.
+
+For production use one Node process with persistent storage, NODE_ENV=production
+and SERVER_ORIGIN set to the canonical HTTPS origin, e.g. https://your-domain.
+Put a TLS reverse proxy on the same host, forward requests to loopback, preserve
+the public Host, and overwrite X-Real-IP with the actual client IP. Do not trust
+client-supplied forwarding headers. Serve only through the Node routes. Never
+serve the full project directory. Inject ADMIN_PASSWORD through a secret manager.
+The public form permits 20 attempts per IP per ten minutes. Login is throttled
+separately. Enforce body and connection limits at the reverse proxy as well.
+
+Run node --test server.test.mjs for an isolated test using a temporary database.
+

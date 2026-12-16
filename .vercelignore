@@ -1,0 +1,10 @@
+data/
+.env*
+*.sqlite*
+*.db*
+*.zip
+*.cmd
+*.txt
+*.test.mjs
+server.mjs
+node_modules/
