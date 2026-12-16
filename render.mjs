@@ -1,29 +1,35 @@
-﻿const e = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const e = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url = s => /^(https:\/\/|\/(?!\/))[^\\\s]+$/.test(s) ? e(s) : ''
 const list = xs => xs.map(x=>`<li>${e(x)}</li>`).join('')
 const contact = (name='',label='Contact Developer',type='') =>
   `<button class="primary" data-product="${e(name)}" data-type="${e(type)}">${label}</button>`
 const detailLink = p => '/products/'+encodeURIComponent(p.slug)
+const previewLink = p => url(p?.previewUrl) ? `<a class="try" href="${url(p.previewUrl)}" target="_blank" rel="noopener noreferrer">Try preview ↗</a>` : ''
 const card = p => `<article class="card" data-categories="${e(JSON.stringify(p.categories))}" data-name="${e(p.name)}">
 <a href="${detailLink(p)}"><img loading="lazy" width="800" height="480" src="${url(p.images[0])}" alt="${e(p.name)} — ${e(p.previewLabel)}"></a>
 <div class="content"><div class="tag">${e(p.category)}</div><h3>${e(p.name)}</h3>
 <p>${e(p.description)}</p><ul>${list(p.features.slice(0,3))}</ul>
 <div class="spec">${e(p.platforms)}${p.stack?' · '+e(p.stack):''}</div>
-<div class="terms"><b>${e(p.price)}</b><small>${e(p.status)}</small></div>
+<div class="terms"><b>${e(p.price)}</b><small>${e(p.status)}</small>${previewLink(p)}</div>
 <div class="actions"><a class="button" href="${detailLink(p)}">View Details</a>${contact(p.name)}</div></div></article>`
 
 function home({products,categories,services,copy}){
-return `<section class="hero"><div><div class="eyebrow">APPLICATIONS &amp; DEVELOPMENT</div>
+ const estate=products.find(p=>p.slug==='e-state')
+ const feature=estate ? `<aside class="showcase" aria-label="E State sample">
+ <div class="samplehead"><strong>E State</strong><span>Sample data</span>${previewLink(estate)}</div>
+ <div class="samplebody"><div class="listing"><img src="/garden.svg" alt="Illustration of Garden Heights apartments"><strong>Garden Heights</strong><span>Baner, Pune · 2 BHK</span></div>
+ <div class="visits"><strong>Today’s site visits</strong>
+ <ol>${[['10:30 am','Garden Heights'],['2:15 pm','Park View'],['4:30 pm','Lake Residency']].map(([time,name])=>`<li><time>${time}</time>${name}</li>`).join('')}</ol></div></div></aside>` : ''
+return `<section class="hero"><div>
 <h1>${e(copy.headline)}</h1><p>${e(copy.intro)}</p>
 <div class="actions"><a class="button primary" href="#products">Explore Products →</a>${contact()}</div></div>
-<div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>E State &nbsp; / &nbsp; Sample data</span></div>
-<b>Agent workspace</b><div class="mockgrid">${['Listings','Enquiries','Site visits'].map((t,i)=>`<div class="metric">${t}<b>${[24,38,12][i]}</b></div>`).join('')}</div>
-<div class="bars" aria-hidden="true">${[30,48,40,72,61,95,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div></section>
-<section id="products"><div class="sectionhead"><div><h2>Explore products</h2><div class="muted">Applications, websites and software concepts</div></div>
-<input type="search" id="search" aria-label="Search products" placeholder="Search apps, websites, software…"></div>
+${feature}</section>
+<section id="products"><div class="sectionhead"><h2>Products <span id="count" role="status"></span></h2>
+<div class="tools"><label class="searchbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search products" placeholder="Search products"></label>
+<select id="category" aria-label="Product category">${options(categories)}</select>
+<select id="sort" aria-label="Sort products"><option>Featured</option><option>Name A–Z</option><option>Name Z–A</option></select></div></div>
 <div id="filters" class="filters">${categories.map((c,i)=>`<button aria-pressed="${!i}" class="${i?'':'active'}">${e(c)}</button>`).join('')}</div>
-<div class="toolbar"><span id="count" role="status">${products.length} products</span>
-<select id="sort" aria-label="Sort products"><option>Featured</option><option>Name A–Z</option><option>Name Z–A</option></select></div>
+
 <div id="grid" class="grid">${products.map(card).join('')}</div>
 <div id="empty" hidden><p>No products match these filters.</p><button id="reset">Clear filters</button> <button data-project>Discuss Your Project</button></div></section>
 <section id="services"><h2>Developer services</h2><div class="grid">${services.map(([title,body])=>`<article class="service"><h3>${e(title)}</h3><p>${e(body)}</p><button data-service="${e(title)}">Contact Developer →</button></article>`).join('')}</div></section>
@@ -40,7 +46,7 @@ function details(p){
 <p class="muted">Request a personal walkthrough and suggest a time in your message.</p></div>
 <figure><img id="preview" src="${url(p.images[0])}" alt="${e(p.name)} preview 1" width="800" height="480">
 <figcaption>${e(p.previewLabel)}</figcaption><div class="actions">${p.images.map((src,i)=>`<button aria-pressed="${!i}" data-image="${url(src)}">View ${i+1}</button>`).join('')}</div></figure></section>
-<div class="actions">${[[p.liveUrl,'View Live Demo · sample data'],[p.previewUrl,'Interactive HTML preview · sample data'],[p.videoUrl,'Recorded walkthrough'],[p.apkEnabled && p.apkUrl,'Download demo APK']].map(([src,label])=>url(src)?`<a class="button" target="_blank" rel="noopener noreferrer" href="${url(src)}">${label} ↗</a>`:'').join('')}</div>
+<div class="actions">${[[p.liveUrl,'View Live Demo · sample data'],[p.previewUrl,'Try preview · sample data'],[p.videoUrl,'Recorded walkthrough'],[p.apkEnabled && p.apkUrl,'Download demo APK']].map(([src,label])=>url(src)?`<a class="button" target="_blank" rel="noopener noreferrer" href="${url(src)}">${label} ↗</a>`:'').join('')}</div>
 <section class="detail facts"><div><h2>What it solves</h2><p>${e(p.problem)}</p><h2>Key features</h2><ul>${list(p.features)}</ul></div>
 <dl>${Object.entries(facts).filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${e(v)}</dd>`).join('')}</dl></section>
 <section><h2>Frequently asked questions</h2>${p.faq.map(([q,a])=>`<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`

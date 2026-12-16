@@ -1,4 +1,4 @@
-﻿const $=selector=>document.querySelector(selector)
+const $=selector=>document.querySelector(selector)
 const all=selector=>Array.from(document.querySelectorAll(selector))
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
 function collapse(){
@@ -22,14 +22,16 @@ if($('#grid')){
    if(!item.hidden)count++
    $('#grid').append(item)
   }
-  $('#count').textContent=count+' product'+(count===1?'':'s')
+  $('#count').textContent='('+count+')'
   $('#empty').hidden=!!count
  }
  filters.forEach((button,i)=>button.onclick=()=>{
   active=i
+  $('#category').selectedIndex=i
   filters.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)})
   filter()
  })
+ $('#category').onchange=()=>filters[$('#category').selectedIndex].click()
  $('#search').oninput=$('#sort').onchange=filter
  $('#reset').onclick=()=>{$('#search').value='';filters[0].click();$('#search').focus()}
  filter()
