@@ -5,31 +5,33 @@ const contact = (name='',label='Contact Developer',type='') =>
   `<button class="primary" data-product="${e(name)}" data-type="${e(type)}">${label}</button>`
 const detailLink = p => '/products/'+encodeURIComponent(p.slug)
 const previewLink = p => url(p?.previewUrl) ? `<a class="try" href="${url(p.previewUrl)}" target="_blank" rel="noopener noreferrer">Try preview ↗</a>` : ''
-const card = p => `<article class="card" data-categories="${e(JSON.stringify(p.categories))}" data-name="${e(p.name)}">
+const card = p => `<article class="card" data-categories="${e(JSON.stringify(p.categories))}" data-name="${e(p.name)}" data-id="${e(p.slug)}" data-platform="${e(p.platforms)}" data-stack="${e(p.stack)}">
+<button class="save" aria-label="Save ${e(p.name)}" aria-pressed="false" title="Save product"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z"/></svg></button>
 <a href="${detailLink(p)}"><img loading="lazy" width="800" height="480" src="${url(p.images[0])}" alt="${e(p.name)} — ${e(p.previewLabel)}"></a>
 <div class="content"><div class="tag">${e(p.category)}</div><h3>${e(p.name)}</h3>
 <p>${e(p.description)}</p><ul>${list(p.features.slice(0,3))}</ul>
 <div class="spec">${e(p.platforms)}${p.stack?' · '+e(p.stack):''}</div>
-<div class="terms"><b>${e(p.price)}</b><small>${e(p.status)}</small>${previewLink(p)}</div>
+<label class="compare"><input type="checkbox" aria-label="Compare ${e(p.name)}">Compare</label><div class="terms"><b>${e(p.price)}</b><small>${e(p.status)}</small>${previewLink(p)}</div>
 <div class="actions"><a class="button" href="${detailLink(p)}">View Details</a>${contact(p.name)}</div></div></article>`
 
 function home({products,categories,services,copy}){
  const estate=products.find(p=>p.slug==='e-state')
  const feature=estate ? `<aside class="showcase" aria-label="E State sample">
  <div class="samplehead"><strong>E State</strong><span>Sample data</span>${previewLink(estate)}</div>
- <div class="samplebody"><div class="listing"><img src="/garden.svg" alt="Illustration of Garden Heights apartments"><strong>Garden Heights</strong><span>Baner, Pune · 2 BHK</span></div>
+ <div class="samplebody"><div class="listing" aria-live="polite"><img src="/garden.svg" alt="Illustration of Garden Heights apartments"><strong>Garden Heights</strong><span>Baner, Pune · 2 BHK</span></div>
  <div class="visits"><strong>Today’s site visits</strong>
- <ol>${[['10:30 am','Garden Heights'],['2:15 pm','Park View'],['4:30 pm','Lake Residency']].map(([time,name])=>`<li><time>${time}</time>${name}</li>`).join('')}</ol></div></div></aside>` : ''
+ <ol>${[['10:30 am','Garden Heights','Baner','2','garden'],['2:15 pm','Park View','Aundh','3','park'],['4:30 pm','Lake Residency','Kothrud','2','lake']].map(([time,name,area,beds,image],i)=>`<li><button aria-pressed="${i===0}" data-home="${image}" data-info="${area}, Pune · ${beds} BHK"><time>${time}</time><span>${name}</span></button></li>`).join('')}</ol></div></div></aside>` : ''
 return `<section class="hero"><div>
 <h1>${e(copy.headline)}</h1><p>${e(copy.intro)}</p>
 <div class="actions"><a class="button primary" href="#products">Explore Products →</a>${contact()}</div></div>
 ${feature}</section>
 <section id="products"><div class="sectionhead"><h2>Products <span id="count" role="status"></span></h2>
-<div class="tools"><label class="searchbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search products" placeholder="Search products"></label>
+<div class="tools"><button id="saved" aria-pressed="false">Saved (0)</button><label class="searchbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search products" placeholder="Search products"></label>
 <select id="category" aria-label="Product category">${options(categories)}</select>
 <select id="sort" aria-label="Sort products"><option>Featured</option><option>Name A–Z</option><option>Name Z–A</option></select></div></div>
 <div id="filters" class="filters">${categories.map((c,i)=>`<button aria-pressed="${!i}" class="${i?'':'active'}">${e(c)}</button>`).join('')}</div>
 
+<div id="tray" hidden><span role="status"></span><button id="compareNow" class="primary">Compare</button><button id="clearPair">Clear</button></div>
 <div id="grid" class="grid">${products.map(card).join('')}</div>
 <div id="empty" hidden><p>No products match these filters.</p><button id="reset">Clear filters</button> <button data-project>Discuss Your Project</button></div></section>
 <section id="services"><h2>Developer services</h2><div class="grid">${services.map(([title,body])=>`<article class="service"><h3>${e(title)}</h3><p>${e(body)}</p><button data-service="${e(title)}">Contact Developer →</button></article>`).join('')}</div></section>
