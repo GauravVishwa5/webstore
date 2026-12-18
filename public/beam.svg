@@ -7,5 +7,5 @@
 <g transform="rotate(15 405 220)"><rect x="309" y="50" width="194" height="233" rx="16" fill="#71dcb4"/><circle cx="405" cy="142" r="55" fill="#145d52"/><path d="m392 115 42 27-42 28Z" fill="#eefff7"/></g>
 <g transform="rotate(-3 270 245)"><path d="M190 250V36Q190 16 210 16H347L403 72V266Z" fill="#fffdf6"/><path d="M347 16V72H403" fill="#beb3ff"/><path d="M224 92H314M224 126H364M224 160H337" stroke="#8170ee" stroke-width="14" stroke-linecap="round"/></g>
 <path fill="#6049e8" d="M20 222Q17 196 47 196H552Q582 196 578 223L544 408Q540 435 512 435H84Q56 435 52 407Z"/>
-<path d="M244 354 281 275M282 354 319 275M320 354 357 275" stroke="#fff" stroke-width="23"/>
+<g transform="translate(208 226) scale(2.8)"><path d="M10 21h12l10 11-10 11H10l10-11Z" fill="#A5F5D5"/><path d="M20 14h15l20 18-20 18H20l19-18Z" fill="#fff"/></g>
 </g></svg>

@@ -17,7 +17,7 @@ const card = p => `<article class="card" data-categories="${e(JSON.stringify(p.c
 function home({products,categories,services,copy}){
  const beam=products.find(p=>p.slug==='beam'&&url(p.liveUrl))
  const feature=beam?`<aside class="spotlight" data-step="0" aria-label="Beam walkthrough">
- <div class="beam-head"><a href="/products/beam">Beam</a><a href="${url(beam.liveUrl)}" target="_blank" rel="noopener noreferrer">Open Beam ↗</a></div>
+ <div class="beam-head"><a href="/products/beam"><img src="/beam-mark.svg" width="30" height="30" alt="">Beam</a><a href="${url(beam.liveUrl)}" target="_blank" rel="noopener noreferrer">Open Beam ↗</a></div>
  <div class="scene"><img src="/beam.svg" alt="Beam file folder" width="800" height="480">
  <div class="share-art" aria-hidden="true"><i></i><i></i></div>
  <div class="done-art" aria-hidden="true">✓</div></div>
@@ -97,8 +97,8 @@ export function render(site,slug,origin){
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${e(canonical)}">
 ${social?`<meta property="og:image" content="${e(social)}">`:''}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/store.css"><script defer src="/app.js"></script></head>
-<body data-selected="${e(p?.name)}"><header><nav><a class="logo" href="/"><i aria-hidden="true"></i>Web<span>Store</span></a>
+<link rel="icon" type="image/svg+xml" href="/webstore.svg"><link rel="apple-touch-icon" href="/webstore-192.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/store.css"><script defer src="/app.js"></script></head>
+<body data-selected="${e(p?.name)}"><header><nav><a class="logo" href="/"><img src="/webstore.svg" alt="" width="36" height="36">Web<span>Store</span></a>
 <div id="links">${['Home','Products','Services','About','Contact'].map(t=>`<a href="${t==='Home'?'/':t==='Contact'?'#contact':'/#'+t.toLowerCase()}">${t}</a>`).join('')}</div>
 <div class="spacer"></div>${contact(p?.name)}<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav></header>
 <main>${p?details(p):home(site)}<section id="contact"><h2>Contact the developer</h2><div class="actions">${contact(p?.name)}
