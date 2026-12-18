@@ -19,6 +19,10 @@ test('hosted handler with a simulated Turso pipeline and separate instances',asy
   return output
  }
  assert.match(await call(unconfigured,'/',200),/WebStore/)
+ assert.match(await call(unconfigured,'/products/beam',200),/https:\/\/beam\.andropvs\.in\/faq\.html/)
+ const sitemap=await call(unconfigured,'/sitemap.xml',200)
+ assert.match(sitemap,/\/products\/beam<\/loc>/)
+ assert.doesNotMatch(sitemap,/beam\.andropvs\.in/)
  await call(unconfigured,'/api/enquiries',503,{})
  Object.assign(process.env,{TURSO_DATABASE_URL:'libsql://test.invalid',TURSO_AUTH_TOKEN:'fake'})
  t.mock.method(globalThis,'fetch',async(url,opts)=>{
@@ -36,8 +40,15 @@ test('hosted handler with a simulated Turso pipeline and separate instances',asy
  const state=JSON.parse(await call(a,'/api/admin/state',200))
  assert.equal(state.leads[0].fields.product,'E State')
  state.site.copy.headline='Updated across instances'
+ delete state.site.catalogVersion
+ state.site.products=state.site.products.filter(p=>p.slug!=='beam')
  await call(a,'/api/admin/content',200,state)
  assert.match(await call(b,'/',200),/Updated across instances/)
+ const upgraded=JSON.parse(await call(b,'/api/admin/state',200))
+ assert.equal(upgraded.site.products.filter(p=>p.slug==='beam').length,1)
+ upgraded.site.products=upgraded.site.products.filter(p=>p.slug!=='beam')
+ await call(b,'/api/admin/content',200,upgraded)
+ await call(a,'/products/beam',404)
  const old=cookie
  await call(b,'/api/admin/logout',200,{})
  cookie=old

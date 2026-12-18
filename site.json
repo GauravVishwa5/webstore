@@ -1,6 +1,51 @@
 {
   "products": [
     {
+      "slug": "beam",
+      "name": "Beam",
+      "category": "File sharing",
+      "categories": [
+        "Web Applications"
+      ],
+      "description": "Share files, photos and text directly between browsers with a private link or QR code.",
+      "features": [
+        "Encrypted browser transfers",
+        "Links and QR codes",
+        "No account or installation"
+      ],
+      "platforms": "Mobile and desktop browsers",
+      "stack": "WebRTC, React and Node.js",
+      "status": "Live web app",
+      "price": "Free to use",
+      "problem": "Send a document from a laptop to a phone or share project files with a client. Both devices stay online while Beam transfers the files.",
+      "modules": "Files, folders, text, links and file requests",
+      "roles": "Sender and recipient",
+      "deployment": "Hosted web application",
+      "customisation": "Contact the developer about integrations.",
+      "support": "See the Beam FAQ for transfer and browser help.",
+      "images": [
+        "/beam.svg",
+        "/beam-home.png",
+        "/beam-features.png"
+      ],
+      "previewLabel": "Beam illustration and app screenshots",
+      "liveUrl": "https://beam.andropvs.in/",
+      "faq": [
+        [
+          "Do recipients need an account?",
+          "No. They can open the link in a compatible browser."
+        ],
+        [
+          "Can I close the tab while sharing?",
+          "Keep both devices online and the sender tab open until the transfer finishes."
+        ],
+        [
+          "Where do files go?",
+          "Files go to the receiving device. Beam does not keep a permanent cloud copy."
+        ]
+      ]
+    },
+    {
       "slug": "e-state",
       "name": "E State",
       "category": "Real Estate Management",
@@ -318,5 +363,6 @@
     "intro": "Explore Android apps, websites and automation tools. Talk directly with me about adapting a product or building your own.",
     "about": "I’m the developer behind E State. I build Android apps, web platforms and the APIs that connect them. I start with the way your team works, looking for repetitive tasks to automate and decisions that need a human touch. We can tailor the software to your processes and agree on updates and technical support before launch.",
     "projectIntro": "Tell me how your business works and what you’d like to improve. Together we can plan a custom application, website or automation solution."
-  }
+  },
+  "catalogVersion": 2
 }

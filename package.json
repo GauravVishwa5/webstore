@@ -7,6 +7,14 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test server.test.mjs hosted.test.mjs"
+    "test": "node --test server.test.mjs hosted.test.mjs",
+    "build": "esbuild demo.jsx --bundle --minify --format=esm --outfile=public/demo.js"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.28",
+    "@astryxdesign/core": "^0.7.28",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

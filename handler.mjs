@@ -123,6 +123,15 @@ export function createHandler(hosted=false){
     const dynamic=needsDB||path==='/'||path.startsWith('/products/')||path==='/sitemap.xml'
     const [saved]=configured&&dynamic?await query('SELECT * FROM content WHERE id=1'):[]
     const site=saved?JSON.parse(saved.site):defaults
+    // Merge into older admin snapshots until their next explicit save.
+    // The version marker lets later edits (including removal) take precedence.
+    if(saved && (site.catalogVersion??1)<2){
+      if(!site.products.some(p=>p.slug==='beam')){
+        const beam=defaults.products.find(p=>p.slug==='beam')
+        site.products.unshift({...beam,categories:beam.categories.filter(c=>site.categories.includes(c))})
+      }
+      site.catalogVersion=2
+    }
     const version=saved?.version||0
     if(path==='/api/enquiries'&&post){
       check(await allow('form:'+ip,20),'Please wait ten minutes before trying again.',429)
