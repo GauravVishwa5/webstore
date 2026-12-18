@@ -8,12 +8,16 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test server.test.mjs hosted.test.mjs",
-    "build": "esbuild demo.jsx --bundle --minify --format=esm --outfile=public/demo.js"
+    "build:theme": "npx astryx theme build src/themes/webstoreTheme.ts --out src/themes/webstore.css",
+    "build:js": "esbuild src/main.tsx --bundle --minify --format=esm --jsx=automatic --outfile=public/app.js",
+    "build:css": "esbuild src/styles.css --bundle --minify --outfile=public/store.css",
+    "build": "npm run build:theme && npm run build:js && npm run build:css"
   },
   "dependencies": {
     "@astryxdesign/cli": "^0.7.28",
     "@astryxdesign/core": "^0.7.28",
     "esbuild": "^0.28.2",
+    "lucide-react": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
