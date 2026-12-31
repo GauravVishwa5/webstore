@@ -125,12 +125,20 @@ export function createHandler(hosted=false){
     const site=saved?JSON.parse(saved.site):defaults
     // Merge into older admin snapshots until their next explicit save.
     // The version marker lets later edits (including removal) take precedence.
-    if(saved && (site.catalogVersion??1)<2){
-      if(!site.products.some(p=>p.slug==='beam')){
+    if(saved && (site.catalogVersion??1)<3){
+      if((site.catalogVersion??1)<2 && !site.products.some(p=>p.slug==='beam')){
         const beam=defaults.products.find(p=>p.slug==='beam')
-        site.products.unshift({...beam,categories:beam.categories.filter(c=>site.categories.includes(c))})
+        if(beam)site.products.unshift({...beam,categories:beam.categories.filter(c=>site.categories.includes(c))})
       }
-      site.catalogVersion=2
+      if(!site.categories.includes('Chrome Extensions'))site.categories.splice(1,0,'Chrome Extensions')
+      if(!site.products.some(p=>p.slug==='velocity')){
+        const vel=defaults.products.find(p=>p.slug==='velocity')
+        if(vel){
+          const idx=site.products.findIndex(p=>p.slug==='beam')
+          site.products.splice(idx>=0?idx+1:0,0,{...vel,categories:vel.categories.filter(c=>site.categories.includes(c))})
+        }
+      }
+      site.catalogVersion=3
     }
     const version=saved?.version||0
     if(path==='/api/enquiries'&&post){

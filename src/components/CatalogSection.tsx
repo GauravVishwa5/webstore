@@ -82,17 +82,18 @@ export function CatalogSection({
     setSortOrder('Featured')
   }
 
-  // Promote Beam as a full-width flagship card when viewing unfiltered default catalog with 7 items (leaving a symmetrical 3x2 grid below).
-  const hasFeatured =
+  // Promote Beam & Velocity as a balanced 2-column flagship tier when viewing the unfiltered default 8-item catalog (leaving 6 cards in a symmetrical 3x2 grid below).
+  const hasFlagshipPair =
     !onlySaved &&
     !query.trim() &&
     activeCategory === 'All Products' &&
     sortOrder === 'Featured' &&
-    filtered.length === 7 &&
-    filtered[0]?.slug === 'beam'
+    filtered.length === 8 &&
+    filtered[0]?.slug === 'beam' &&
+    filtered[1]?.slug === 'velocity'
 
-  const featuredProduct = hasFeatured ? filtered[0] : null
-  const gridProducts = hasFeatured ? filtered.slice(1) : filtered
+  const flagshipProducts = hasFlagshipPair ? filtered.slice(0, 2) : []
+  const gridProducts = hasFlagshipPair ? filtered.slice(2) : filtered
 
   return (
     <section id="products" aria-labelledby="products-heading">
@@ -194,18 +195,23 @@ export function CatalogSection({
           />
         ) : (
           <VStack gap={4}>
-            {featuredProduct && (
-              <ProductCard
-                product={featuredProduct}
-                featured
-                isSaved={savedSlugs.has(featuredProduct.slug)}
-                isCompared={compareSlugs.includes(featuredProduct.slug)}
-                compareDisabled={compareSlugs.length >= 2 && !compareSlugs.includes(featuredProduct.slug)}
-                onToggleSave={onToggleSave}
-                onToggleCompare={handleToggleCompare}
-                onOpenContact={name => onOpenContact({ product: name })}
-                onNavigate={onNavigate}
-              />
+            {flagshipProducts.length > 0 && (
+              <div className="ws-flagship-grid">
+                {flagshipProducts.map(product => (
+                  <ProductCard
+                    key={product.slug}
+                    product={product}
+                    inlineFeatures
+                    isSaved={savedSlugs.has(product.slug)}
+                    isCompared={compareSlugs.includes(product.slug)}
+                    compareDisabled={compareSlugs.length >= 2 && !compareSlugs.includes(product.slug)}
+                    onToggleSave={onToggleSave}
+                    onToggleCompare={handleToggleCompare}
+                    onOpenContact={name => onOpenContact({ product: name })}
+                    onNavigate={onNavigate}
+                  />
+                ))}
+              </div>
             )}
 
             <div className="ws-product-grid">

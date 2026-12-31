@@ -46,6 +46,53 @@
       ]
     },
     {
+      "slug": "velocity",
+      "name": "Velocity",
+      "category": "Chrome Extensions",
+      "categories": [
+        "Chrome Extensions",
+        "Web Applications",
+        "Custom Solutions"
+      ],
+      "description": "A smart parallel download manager for Chrome with adaptive HTTP range requests, OPFS chunk storage, and recovery.",
+      "features": [
+        "Adaptive HTTP 206 parallel chunk downloads",
+        "Two-layer IndexedDB metadata and OPFS chunk recovery",
+        "Streaming File System Access API assembly without full-file RAM buffering",
+        "Right-click capture, URL paste popup, and full queue dashboard",
+        "Graceful single-stream fallback when servers disallow byte ranges"
+      ],
+      "platforms": "Google Chrome (Manifest V3) on Windows, macOS and Linux",
+      "stack": "TypeScript, React, Vite, Web Workers, IndexedDB and OPFS",
+      "status": "Architecture & Phase 1 foundation",
+      "price": "Contact for details",
+      "problem": "Large downloads stall or underutilize available bandwidth on single connections, while browser extensions lose in-memory state if a service worker sleeps. Velocity persists byte-range state across restarts and streams chunks safely to disk.",
+      "modules": "Capability prober, range planner, adaptive worker pool, OPFS storage engine, queue dashboard and popup",
+      "roles": "Chrome user and extension manager",
+      "deployment": "Unpacked or Chrome Web Store Manifest V3 extension with zero backend dependency",
+      "customisation": "Configure max connection limits, per-site permissions, retry backoff, and optional native messaging companion.",
+      "support": "Architecture specs and Phase 1 TypeScript starter ready for custom builds and integration.",
+      "images": [
+        "/velocity.svg",
+        "/velocity-detail.svg"
+      ],
+      "previewLabel": "Velocity extension dashboard and parallel chunk pipeline illustration",
+      "faq": [
+        [
+          "Does Velocity accelerate every download?",
+          "Parallel downloading runs whenever the origin server supports HTTP 206 byte ranges and session rules allow it; otherwise Velocity falls back smoothly to a standard single-stream download."
+        ],
+        [
+          "How are multi-gigabyte files written without exhausting RAM?",
+          "Downloaded chunks stage sequentially into OPFS and stream directly to the user-selected destination via the File System Access API rather than building a giant in-memory Blob."
+        ],
+        [
+          "Does Velocity send my download URLs to a server?",
+          "No. Probing, queuing, chunk storage, and file reconstruction happen completely locally in your browser."
+        ]
+      ]
+    },
+    {
       "slug": "e-state",
       "name": "E State",
       "category": "Real Estate Management",
@@ -309,6 +356,7 @@
   ],
   "categories": [
     "All Products",
+    "Chrome Extensions",
     "Android Apps",
     "Web Applications",
     "Websites",
@@ -364,5 +412,5 @@
     "about": "I built E State. I develop Android apps, web platforms and APIs around your team’s workflow. Together we decide what to automate, what needs human review and how to handle updates and support after launch.",
     "projectIntro": "Tell me how your business works and what you’d like to improve. Together we can plan a custom application, website or automation solution."
   },
-  "catalogVersion": 2
+  "catalogVersion": 3
 }

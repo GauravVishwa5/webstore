@@ -16,6 +16,7 @@ import type { Product } from '../types'
 interface ProductCardProps {
   product: Product
   featured?: boolean
+  inlineFeatures?: boolean
   isSaved: boolean
   isCompared: boolean
   compareDisabled: boolean
@@ -28,6 +29,7 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   featured = false,
+  inlineFeatures = false,
   isSaved,
   isCompared,
   compareDisabled,
@@ -74,7 +76,7 @@ export function ProductCard({
   const infoBlock = (
     <VStack gap={3} className="ws-card-body">
       <HStack hAlign="between" vAlign="center" gap={2} wrap="wrap">
-        <Badge label={product.category} variant={featured ? 'purple' : 'neutral'} />
+        <Badge label={product.category} variant={featured || inlineFeatures ? 'purple' : 'neutral'} />
         <CheckboxInput
           label="Compare"
           size="sm"
@@ -89,7 +91,7 @@ export function ProductCard({
         <Text size="sm" color="secondary">{product.description}</Text>
       </VStack>
 
-      {featured ? (
+      {featured || inlineFeatures ? (
         <VStack gap={2}>
           <ul className="ws-overview-list">
             {product.features.slice(0, 3).map(f => (

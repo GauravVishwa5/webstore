@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" font-family="Segoe UI,Arial,sans-serif">
+  <title>Velocity — Parallel chunk architecture</title>
+  <rect width="800" height="480" fill="#e8e7fb"/>
+  <rect x="56" y="42" width="688" height="396" rx="20" fill="#fcfcff"/>
+
+  <text x="86" y="88" font-size="22" font-weight="700" fill="#161628">Parallel Download Pipeline</text>
+  <text x="86" y="114" font-size="14" fill="#5b5d75">Chrome Manifest V3 extension architecture without cloud file servers</text>
+
+  <rect x="86" y="142" width="188" height="114" rx="14" fill="#f2f0fc" stroke="#d9d5f6"/>
+  <text x="104" y="172" font-size="14" font-weight="700" fill="#593de4">1. Server Probe</text>
+  <text x="104" y="198" font-size="13" fill="#43455c">HEAD + test Range request</text>
+  <text x="104" y="218" font-size="13" fill="#43455c">Verifies HTTP 206 support</text>
+  <text x="104" y="238" font-size="13" fill="#43455c">Fallback if unsupported</text>
+
+  <rect x="306" y="142" width="188" height="114" rx="14" fill="#f2f0fc" stroke="#d9d5f6"/>
+  <text x="324" y="172" font-size="14" font-weight="700" fill="#593de4">2. Worker Pool</text>
+  <text x="324" y="198" font-size="13" fill="#43455c">Adaptive 1–16 ranges</text>
+  <text x="324" y="218" font-size="13" fill="#43455c">If-Range validator checks</text>
+  <text x="324" y="238" font-size="13" fill="#43455c">429 backoff &amp; chunk retry</text>
+
+  <rect x="526" y="142" width="188" height="114" rx="14" fill="#e6f7ef" stroke="#bfe8d4"/>
+  <text x="544" y="172" font-size="14" font-weight="700" fill="#145d52">3. Local Assembly</text>
+  <text x="544" y="198" font-size="13" fill="#186048">IndexedDB job metadata</text>
+  <text x="544" y="218" font-size="13" fill="#186048">OPFS binary chunk staging</text>
+  <text x="544" y="238" font-size="13" fill="#186048">Streaming File System write</text>
+
+  <rect x="86" y="286" width="628" height="118" rx="14" fill="#f7f7fd" stroke="#e4e3f0"/>
+  <text x="108" y="318" font-size="15" font-weight="700" fill="#161628">Initial Connection Policy &amp; Persistence</text>
+  <text x="108" y="346" font-size="13" fill="#5b5d75">&lt; 5 MB: 1 conn   ·   5–50 MB: 2 conns   ·   50–250 MB: 4 conns   ·   250 MB+: 8 conns (max 16)</text>
+  <text x="108" y="376" font-size="13" fill="#5b5d75">Supports right-click capture, URL paste popup, pause/resume, and browser restart recovery.</text>
+</svg>

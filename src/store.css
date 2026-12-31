@@ -160,6 +160,13 @@
     width: 100%;
   }
 
+  .ws-flagship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ws-space-lg);
+    width: 100%;
+  }
+
   .ws-product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -285,6 +292,7 @@
   @media (max-width: 900px) {
     .ws-hero-grid,
     .ws-featured-grid,
+    .ws-flagship-grid,
     .ws-detail-grid,
     .ws-estate-grid {
       grid-template-columns: minmax(0, 1fr);

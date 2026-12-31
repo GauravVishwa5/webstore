@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" font-family="Segoe UI,Arial,sans-serif">
+  <title>Velocity — Parallel Chrome download manager dashboard</title>
+  <rect width="800" height="480" fill="#e4e2fc"/>
+  <rect x="60" y="49" width="688" height="392" rx="20" fill="#16162814"/>
+  <rect x="56" y="40" width="688" height="392" rx="20" fill="#fcfcff"/>
+  <rect x="56" y="100" width="688" height="2" fill="#e6e5f2"/>
+
+  <rect x="82" y="59" width="26" height="26" rx="7" fill="#593de4"/>
+  <path d="M89 67l6 11 6-11h-3.4l-2.6 5.2-2.6-5.2z" fill="#fcfcff"/>
+  <text x="118" y="79" font-size="22" font-weight="700" fill="#161628">Velocity</text>
+  <rect x="210" y="61" width="96" height="22" rx="11" fill="#ece9ff"/>
+  <text x="258" y="76" font-size="12" font-weight="600" fill="#593de4" text-anchor="middle">MV3 Engine</text>
+  <text x="716" y="78" font-size="14" font-weight="600" fill="#5b5d75" text-anchor="end">Parallel · Adaptive</text>
+
+  <rect x="82" y="118" width="194" height="72" rx="12" fill="#f3f2fc"/>
+  <text x="98" y="142" font-size="12" font-weight="600" fill="#5b5d75">Throughput mode</text>
+  <text x="98" y="172" font-size="22" font-weight="700" fill="#593de4">8 Connections</text>
+
+  <rect x="292" y="118" width="194" height="72" rx="12" fill="#f3f2fc"/>
+  <text x="308" y="142" font-size="12" font-weight="600" fill="#5b5d75">Range detection</text>
+  <text x="308" y="172" font-size="22" font-weight="700" fill="#161628">HTTP 206 Ready</text>
+
+  <rect x="502" y="118" width="214" height="72" rx="12" fill="#e6f7ef"/>
+  <text x="518" y="142" font-size="12" font-weight="600" fill="#186048">Local reconstruction</text>
+  <text x="518" y="172" font-size="22" font-weight="700" fill="#145d52">OPFS + Streams</text>
+
+  <rect x="82" y="208" width="634" height="92" rx="12" fill="#f7f7fd" stroke="#e4e3f0"/>
+  <text x="102" y="236" font-size="16" font-weight="700" fill="#161628">Ubuntu_Desktop.iso</text>
+  <text x="694" y="236" font-size="14" font-weight="600" fill="#593de4" text-anchor="end">76% · Parallel (8 parts)</text>
+  <rect x="102" y="252" width="592" height="12" rx="6" fill="#e2e0f5"/>
+  <rect x="102" y="252" width="136" height="12" rx="6" fill="#593de4"/>
+  <rect x="244" y="252" width="118" height="12" rx="6" fill="#7057eb"/>
+  <rect x="368" y="252" width="124" height="12" rx="6" fill="#8975f3"/>
+  <rect x="498" y="252" width="58" height="12" rx="6" fill="#41c595"/>
+  <text x="102" y="285" font-size="13" fill="#5b5d75">ETag validated · If-Range active · Pausable &amp; recoverable</text>
+
+  <rect x="82" y="314" width="634" height="92" rx="12" fill="#f7f7fd" stroke="#e4e3f0"/>
+  <text x="102" y="342" font-size="16" font-weight="700" fill="#161628">Project_Backup.zip</text>
+  <text x="694" y="342" font-size="14" font-weight="600" fill="#186048" text-anchor="end">42% · 4 connections</text>
+  <rect x="102" y="358" width="592" height="12" rx="6" fill="#e2e0f5"/>
+  <rect x="102" y="358" width="248" height="12" rx="6" fill="#41c595"/>
+  <text x="102" y="391" font-size="13" fill="#5b5d75">Byte ranges saved in IndexedDB · Zero full-file RAM buffering</text>
+</svg>
