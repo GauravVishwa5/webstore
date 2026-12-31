@@ -10,7 +10,7 @@ import { CheckboxInput } from '@astryxdesign/core/CheckboxInput'
 import { Collapsible } from '@astryxdesign/core/Collapsible'
 import { Link } from '@astryxdesign/core/Link'
 import { Icon } from '@astryxdesign/core/Icon'
-import { Bookmark, ExternalLink, ArrowRight } from 'lucide-react'
+import { Bookmark, ExternalLink, ArrowRight, Download } from 'lucide-react'
 import type { Product } from '../types'
 
 interface ProductCardProps {
@@ -144,6 +144,16 @@ export function ProductCard({
             onNavigate(detailHref)
           }}
         />
+        {product.downloadUrl && (
+          <Button
+            label={product.downloadLabel || 'Download Extension'}
+            variant="primary"
+            size="md"
+            icon={<Icon icon={Download} size="sm" />}
+            href={product.downloadUrl}
+            download
+          />
+        )}
         {product.liveUrl && (
           <Button
             label="Open app"

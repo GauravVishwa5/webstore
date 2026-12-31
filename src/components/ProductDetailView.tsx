@@ -10,7 +10,7 @@ import { TabList, Tab } from '@astryxdesign/core/TabList'
 import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible'
 import { Link } from '@astryxdesign/core/Link'
 import { Icon } from '@astryxdesign/core/Icon'
-import { ArrowLeft, ExternalLink, MessageSquare } from 'lucide-react'
+import { ArrowLeft, ExternalLink, MessageSquare, Download } from 'lucide-react'
 import type { Product } from '../types'
 import { EstateShowcase } from './HeroSection'
 
@@ -83,6 +83,15 @@ export function ProductDetailView({ product, onOpenContact, onNavigate }: Produc
                 href={product.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+              />
+            ) : product.downloadUrl ? (
+              <Button
+                label={`${product.downloadLabel || 'Download Extension'} (.zip)`}
+                variant="primary"
+                size="lg"
+                icon={<Icon icon={Download} />}
+                href={product.downloadUrl}
+                download
               />
             ) : (
               <Button
@@ -162,6 +171,19 @@ export function ProductDetailView({ product, onOpenContact, onNavigate }: Produc
       </section>
 
       {product.slug === 'e-state' && <EstateShowcase estate={product} />}
+
+      {product.installSteps && product.installSteps.length > 0 && (
+        <Card padding={4}>
+          <VStack gap={2}>
+            <Heading level={2}>Install in Chrome (Load unpacked)</Heading>
+            <ol className="ws-overview-list">
+              {product.installSteps.map(step => (
+                <li key={step}><Text size="sm" color="secondary">{step}</Text></li>
+              ))}
+            </ol>
+          </VStack>
+        </Card>
+      )}
 
       <section className="ws-detail-grid" aria-label="Product overview and technical specifications">
         <VStack gap={4}>

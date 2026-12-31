@@ -22,6 +22,9 @@ export interface Product {
   videoUrl?: string
   apkUrl?: string
   apkEnabled?: boolean
+  downloadUrl?: string
+  downloadLabel?: string
+  installSteps?: string[]
   faq: [string, string][]
 }
 

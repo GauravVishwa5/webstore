@@ -69,10 +69,12 @@ function validateSite(next){
     check(Array.isArray(p.features)&&p.features.length&&p.features.every(text),'Enter each feature as text.')
     check(Array.isArray(p.categories)&&p.categories.every(c=>next.categories.includes(c)),'Choose existing product categories.')
     check(Array.isArray(p.faq)&&p.faq.every(f=>Array.isArray(f)&&f.length===2&&f.every(text)),'Each FAQ needs a question and answer.')
-    for(const k of ['liveUrl','previewUrl','videoUrl','apkUrl'])check(!p[k]||safeUrl(p[k]),'Use HTTPS or local paths for '+k)
+    for(const k of ['liveUrl','previewUrl','videoUrl','apkUrl','downloadUrl'])check(!p[k]||safeUrl(p[k]),'Use HTTPS or local paths for '+k)
     check(p.apkEnabled===undefined||typeof p.apkEnabled==='boolean','apkEnabled must be true or false.')
+    check(p.downloadLabel===undefined||text(p.downloadLabel),'Use text for downloadLabel.')
+    check(p.installSteps===undefined||(Array.isArray(p.installSteps)&&p.installSteps.every(text)),'Use text items for installSteps.')
     for(const [k,v] of Object.entries(defaults.products[0]||{})){
-      if(['previewUrl','videoUrl','liveUrl','apkUrl','apkEnabled'].includes(k))continue
+      if(['previewUrl','videoUrl','liveUrl','apkUrl','apkEnabled','downloadUrl','downloadLabel','installSteps'].includes(k))continue
       if(Array.isArray(v))check(Array.isArray(p[k]),'Expected a list for '+k)
       else if(typeof v==='string')check(typeof p[k]==='string','Expected text for '+k)
     }
@@ -86,7 +88,7 @@ function validateSite(next){
   try{for(const slug of ['',...slugs])render(next,slug,'https://example.invalid')}catch{check(false,'Cannot render this content. Check product fields and lists.')}
 }
 const hash=s=>createHash('sha256').update(s).digest()
-const mime={'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon','.avif':'image/avif','.woff2':'font/woff2','.mp4':'video/mp4','.apk':'application/vnd.android.package-archive','.html':'text/html'}
+const mime={'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon','.avif':'image/avif','.woff2':'font/woff2','.mp4':'video/mp4','.apk':'application/vnd.android.package-archive','.zip':'application/zip','.html':'text/html'}
 export function createHandler(hosted=false){
  const external=env.SERVER_ORIGIN && new URL(env.SERVER_ORIGIN)
  if(external && external.protocol!=='https:' || !hosted && env.NODE_ENV==='production' && !external)throw Error('Set HTTPS SERVER_ORIGIN')
@@ -125,20 +127,23 @@ export function createHandler(hosted=false){
     const site=saved?JSON.parse(saved.site):defaults
     // Merge into older admin snapshots until their next explicit save.
     // The version marker lets later edits (including removal) take precedence.
-    if(saved && (site.catalogVersion??1)<3){
+    if(saved && (site.catalogVersion??1)<4){
       if((site.catalogVersion??1)<2 && !site.products.some(p=>p.slug==='beam')){
         const beam=defaults.products.find(p=>p.slug==='beam')
         if(beam)site.products.unshift({...beam,categories:beam.categories.filter(c=>site.categories.includes(c))})
       }
       if(!site.categories.includes('Chrome Extensions'))site.categories.splice(1,0,'Chrome Extensions')
-      if(!site.products.some(p=>p.slug==='velocity')){
-        const vel=defaults.products.find(p=>p.slug==='velocity')
-        if(vel){
-          const idx=site.products.findIndex(p=>p.slug==='beam')
-          site.products.splice(idx>=0?idx+1:0,0,{...vel,categories:vel.categories.filter(c=>site.categories.includes(c))})
-        }
+      const velDef=defaults.products.find(p=>p.slug==='velocity')
+      const existingVel=site.products.find(p=>p.slug==='velocity')
+      if(!existingVel && velDef){
+        const idx=site.products.findIndex(p=>p.slug==='beam')
+        site.products.splice(idx>=0?idx+1:0,0,{...velDef,categories:velDef.categories.filter(c=>site.categories.includes(c))})
+      }else if(existingVel && velDef && (site.catalogVersion??1)<4){
+        existingVel.downloadUrl=velDef.downloadUrl
+        existingVel.downloadLabel=velDef.downloadLabel
+        existingVel.installSteps=velDef.installSteps
       }
-      site.catalogVersion=3
+      site.catalogVersion=4
     }
     const version=saved?.version||0
     if(path==='/api/enquiries'&&post){
@@ -197,6 +202,7 @@ export function createHandler(hosted=false){
       const type=mime[extname(path)]
       if(type&&/^\/(?:[\w-]+\/)*[\w-][\w.-]*$/.test(path)){
         if(type==='text/html')res.setHeader('Content-Security-Policy', "sandbox allow-scripts; default-src 'none'; img-src data: 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'")
+        if(extname(path)==='.zip')res.setHeader('Content-Disposition','attachment; filename="'+path.split('/').pop()+'"')
         const file=await readFile(join(root,'public',path))
         res.setHeader('Cache-Control','public, max-age=120, must-revalidate')
         return send(200,file,type)

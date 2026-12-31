@@ -23,6 +23,7 @@ function ssrFallback(site, p) {
   <p><a href="/#products">← All Products</a></p>
   <h1>${e(p.name)}</h1>
   <p>${e(p.description)}</p>
+  ${p.downloadUrl ? `<p><a href="${url(p.downloadUrl)}" download>${e(p.downloadLabel || 'Download Extension')}</a></p>` : ''}
   ${p.slug === 'beam' && url(p.liveUrl) ? `<p><a href="${url(p.liveUrl)}">Open Beam</a> · <a href="https://beam.andropvs.in/features.html">Features</a> · <a href="https://beam.andropvs.in/faq.html">FAQ</a> · <a href="https://beam.andropvs.in/privacy.html">Privacy</a></p>` : ''}
   <h2>What it solves</h2>
   <p>${e(p.problem)}</p>
