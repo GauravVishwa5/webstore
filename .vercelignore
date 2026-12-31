@@ -3,6 +3,7 @@ data/
 *.sqlite*
 *.db*
 *.zip
+!public/*.zip
 *.cmd
 *.txt
 *.test.mjs

@@ -202,8 +202,8 @@ export function createHandler(hosted=false){
       const type=mime[extname(path)]
       if(type&&/^\/(?:[\w-]+\/)*[\w-][\w.-]*$/.test(path)){
         if(type==='text/html')res.setHeader('Content-Security-Policy', "sandbox allow-scripts; default-src 'none'; img-src data: 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'")
-        if(extname(path)==='.zip')res.setHeader('Content-Disposition','attachment; filename="'+path.split('/').pop()+'"')
         const file=await readFile(join(root,'public',path))
+        if(extname(path)==='.zip')res.setHeader('Content-Disposition','attachment; filename="'+path.split('/').pop()+'"')
         res.setHeader('Cache-Control','public, max-age=120, must-revalidate')
         return send(200,file,type)
       }
