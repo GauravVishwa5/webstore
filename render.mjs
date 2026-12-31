@@ -1,3 +1,17 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const assetVer = rel => {
+  try {
+    return '?v=' + createHash('sha256').update(readFileSync(join(import.meta.dirname, rel))).digest('hex').slice(0, 10)
+  } catch {
+    return ''
+  }
+}
+const cssVer = assetVer('public/store.css')
+const jsVer = assetVer('public/app.js')
+
 const e = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url = s => /^(https:\/\/|\/(?!\/))[^\\\s]+$/.test(s) ? e(s) : ''
 const detailLink = p => '/products/' + encodeURIComponent(p.slug)
@@ -69,8 +83,8 @@ ${social ? `<meta property="og:image" content="${e(social)}">` : ''}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
 <link rel="icon" type="image/svg+xml" href="/webstore.svg">
 <link rel="apple-touch-icon" href="/webstore-192.png">
-<link rel="stylesheet" href="/store.css">
-<script type="module" src="/app.js"></script>
+<link rel="stylesheet" href="/store.css${cssVer}">
+<script type="module" src="/app.js${jsVer}"></script>
 </head>
 <body data-selected="${e(p?.name || '')}">
 <div id="root">${ssrFallback(site, p)}</div>
